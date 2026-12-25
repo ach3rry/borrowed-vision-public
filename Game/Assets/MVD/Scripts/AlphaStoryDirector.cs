@@ -484,6 +484,15 @@ namespace Group9.MVD
                     continue;
                 }
                 while (!done && Dialogue.IsPlaying) yield return null;
+                // 接通已完成报修。挂断只结束可选追问，不能让人物显隐停在电话阶段。
+                // 不提交未选择的答案，系统清层仍保留待播检查点。
+                if (!done && Dialogue.LastCloseKind == AlphaDialogueCloseKind.UserCancel &&
+                    script.Id == "call.outro" && AlphaPuzzleRuntime.Current != null &&
+                    AlphaPuzzleRuntime.Current.IsSolved(flow.PhoneId))
+                {
+                    done = true;
+                    break;
+                }
                 // 玩家退出分支问答/系统清层不算完成；不立刻重开同一段造成死循环。
                 if (!done && (Dialogue.LastCloseKind == AlphaDialogueCloseKind.UserCancel ||
                               Dialogue.LastCloseKind == AlphaDialogueCloseKind.SystemInterrupted))

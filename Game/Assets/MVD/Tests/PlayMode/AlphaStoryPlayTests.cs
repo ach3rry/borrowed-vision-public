@@ -191,6 +191,37 @@ namespace Group9.MVD.Tests
             Assert.AreEqual(stageId, director.StageId, $"应推进到 {stageId}：{what}");
         }
 
+        [UnityTest, Timeout(120000)]
+        public IEnumerator HangUpAfterConnection_AnthonyStaysVisibleThroughDoor()
+        {
+            var flow = Object.FindAnyObjectByType<AlphaMainlineFlow>();
+            var director = flow.Story;
+            yield return Settle(director);
+            Jump(director, "call");
+            yield return Settle(director);
+            Assert.AreEqual("call", director.StageId);
+            flow.UsePhone();
+            yield return null;
+            Assert.IsTrue(flow.Phone.Active);
+            flow.Phone.OnConnected.Invoke();
+            float until = Time.realtimeSinceStartup + 8f;
+            while (!director.Dialogue.IsPlaying && Time.realtimeSinceStartup < until) yield return null;
+            Assert.AreEqual("dialogue", flow.Input.TopOwner);
+            flow.Input.Pop();
+            Assert.AreEqual(AlphaDialogueCloseKind.UserCancel, director.Dialogue.LastCloseKind);
+            for (int i = 0; i < 12; i++) yield return null;
+            var state = AlphaPuzzleRuntime.Current;
+            Assert.IsFalse(state.IsPending(AlphaStoryDirector.OutroKey("call")));
+            Assert.AreEqual("anthony.door", director.StageId);
+            var boy = director.Npcs.Single(n => n.PersonId == "anthony");
+            Assert.IsTrue(boy.gameObject.activeInHierarchy);
+            flow.Content.Single(s => s.Id == "grid.anthony").Grid.OnSolved.Invoke();
+            for (int i = 0; i < 12; i++) yield return null;
+            Assert.AreEqual("anthony.talk", director.StageId);
+            Assert.IsFalse(director.Dialogue.IsPlaying);
+            Assert.IsTrue(boy.gameObject.activeInHierarchy);
+        }
+
         [UnityTest, Timeout(300000)]
         public IEnumerator MultiStage_StallAct_RestoresSecondActOnReload()
         {
