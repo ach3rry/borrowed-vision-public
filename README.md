@@ -2,7 +2,7 @@
 
 一款以 19 世纪末欧洲工业小镇为背景的第一人称叙事解谜游戏。你是一名维修师，平日负责校准镇上的钟。第三天，巨钟停摆。沿着电话、酒馆和教堂里的线索，你将借用他人的视角，找回小镇共同遗失的记忆。
 
-**[下载 Windows 64 位试玩版](https://github.com/ach3rry/borrowed-vision-public/releases/download/v1.1-course/BorrowedVision-Win64-DX11.zip)** · [全部下载与附件](https://github.com/ach3rry/borrowed-vision-public/releases/tag/v1.1-course) · [浏览游戏源码](Game/Assets/MVD/Scripts)
+**[下载 Windows 64 位试玩版](https://github.com/ach3rry/borrowed-vision-public/releases/latest/download/BorrowedVision-Win64-DX11.zip)** · [全部下载与附件](https://github.com/ach3rry/borrowed-vision-public/releases/latest) · [浏览游戏源码](Game/Assets/MVD/Scripts)
 
 ![Windows 试玩版的标题菜单](Title.png)
 
@@ -23,8 +23,8 @@
 | 下载 | 内容 |
 | --- | --- |
 | [源码 ZIP](https://github.com/ach3rry/borrowed-vision-public/archive/refs/heads/main.zip) | C#、Shader、正式场景、包依赖、工程设置和构建工具 |
-| [BorrowedVision-Art.zip](https://github.com/ach3rry/borrowed-vision-public/releases/download/v1.1-course/BorrowedVision-Art.zip) | 建筑、道具、贴图和界面美术 |
-| [BorrowedVision-World.zip](https://github.com/ach3rry/borrowed-vision-public/releases/download/v1.1-course/BorrowedVision-World.zip) | 角色、预制体、剧情、音频、字体和渲染资源 |
+| [BorrowedVision-Art.zip](https://github.com/ach3rry/borrowed-vision-public/releases/latest/download/BorrowedVision-Art.zip) | 建筑、道具、贴图和界面美术 |
+| [BorrowedVision-World.zip](https://github.com/ach3rry/borrowed-vision-public/releases/latest/download/BorrowedVision-World.zip) | 角色、预制体、剧情、音频、字体和渲染资源 |
 
 先解压源码，进入能看到本 README 和 `Game` 的目录。把两个资源包都解压到这一层，合并同名目录。确认出现 `Game/Assets/Art` 和 `Game/Assets/MVD/Resources`，再用 Unity Hub 添加 `Game`。首次打开需要联网还原 Packages。打开 [Title.unity](Game/Assets/MVD/Scenes/Title.unity) 进入标题菜单，主要玩法在 [Town.unity](Game/Assets/MVD/Scenes/Town.unity)。
 
