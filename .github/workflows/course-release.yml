@@ -15,7 +15,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gh api "repos/$GH_REPO/contents/2_Front.png?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > 2_Front.png
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/$GITHUB_SHA/2_Front.png" -o 2_Front.png
           gh release download v1.0-course -p '*.zip'
           echo '5d1c5f1b7c79fbb114292f8826678f806f3a46faafd065a596362b8a43b7a6e4  2_Front.png' | sha256sum -c -
           echo '6f766f202dc7f08bad9bcd7054a12fefdd66fc8e27d41143e1b1d5e87ccf498c  BorrowedVision-Art.zip' | sha256sum -c -
