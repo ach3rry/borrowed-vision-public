@@ -1,0 +1,41 @@
+name: 组装课程修复版
+on:
+  push:
+    branches: [release/course-11-assets]
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: 校验原版附件并更新结局前景
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/contents/2_Front.png?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > 2_Front.png
+          gh release download v1.0-course -p '*.zip'
+          echo '5d1c5f1b7c79fbb114292f8826678f806f3a46faafd065a596362b8a43b7a6e4  2_Front.png' | sha256sum -c -
+          echo '6f766f202dc7f08bad9bcd7054a12fefdd66fc8e27d41143e1b1d5e87ccf498c  BorrowedVision-Art.zip' | sha256sum -c -
+          echo 'fd4d8ca74a9a76c457642dc9a154dbb729eca8995784c94191be035d75eda5b1  BorrowedVision-Win64-DX11.zip' | sha256sum -c -
+          echo 'eb784ecc7251d2912fc21552daa65794fff13abdead68845128a6645553bd810  BorrowedVision-World.zip' | sha256sum -c -
+          mkdir original
+          mv BorrowedVision-World.zip original/
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          name = 'BorrowedVision-World.zip'
+          key = 'Game/Assets/MVD/Resources/UI/Vision/Panel2/2_Front.png'
+          image = Path('2_Front.png').read_bytes()
+          with ZipFile('original/'+name) as src, ZipFile(name,'x') as dst:
+              for item in src.infolist():
+                  dst.writestr(item, image if item.filename == key else src.read(item))
+          with ZipFile('original/'+name) as src, ZipFile(name) as dst:
+              assert src.namelist() == dst.namelist() and len(dst.namelist()) == 3080
+              assert dst.read(key) == image
+              assert [n for n in src.namelist() if src.read(n) != dst.read(n)] == [key]
+          PY
+          sha256sum *.zip
+          gh release upload v1.1-course *.zip
