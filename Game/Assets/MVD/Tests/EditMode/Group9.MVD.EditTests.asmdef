@@ -1,0 +1,6 @@
+{
+  "name": "Group9.MVD.EditTests",
+  "references": ["Group9.MVD", "Group9.MVD.Editor", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

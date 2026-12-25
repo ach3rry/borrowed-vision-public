@@ -1,0 +1,5 @@
+{
+  "name": "Group9.MVD.Editor",
+  "references": ["Group9.MVD", "Unity.Timeline", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime", "Unity.AI.Navigation"],
+  "includePlatforms": ["Editor"]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Group9.MVD.PlayTests",
+  "references": ["Group9.MVD", "Unity.InputSystem"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

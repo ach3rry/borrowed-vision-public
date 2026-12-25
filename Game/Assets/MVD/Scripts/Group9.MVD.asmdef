@@ -1,0 +1,5 @@
+{
+  "name": "Group9.MVD",
+  "references": ["Unity.InputSystem", "Unity.Timeline", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"],
+  "autoReferenced": true
+}
